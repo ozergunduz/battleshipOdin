@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Battleship</title>
+
+  <style>
+    :root {
+      --cell: 34px;
+      --gap: 6px;
+      --radius: 14px;
+      --border: 1px solid rgba(255,255,255,.12);
+      --bg: #0b1220;
+      --panel: rgba(255,255,255,.06);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.65);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1000px 700px at 30% 10%, rgba(120, 140, 255, .18), transparent 55%),
+                  radial-gradient(900px 600px at 80% 40%, rgba(0, 220, 160, .14), transparent 50%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .app {
+      width: min(1100px, 100%);
+      display: grid;
+      gap: 16px;
+    }
+
+    header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 16px;
+      border: var(--border);
+      border-radius: var(--radius);
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: .3px;
+    }
+
+    #status {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: right;
+    }
+
+    .boards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .panel {
+      border: var(--border);
+      border-radius: var(--radius);
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .panel h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: .4px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .legend {
+      display: flex;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .dot { display:inline-block; width:10px; height:10px; border-radius: 999px; vertical-align: middle; margin-right: 6px; }
+    .dot.ship { background: rgba(255,255,255,.18); }
+    .dot.hit { background: rgba(255,70,70,.65); }
+    .dot.miss { background: rgba(80,160,255,.55); }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(10, var(--cell));
+      grid-template-rows: repeat(10, var(--cell));
+      gap: var(--gap);
+      width: fit-content;
+      padding: 10px;
+      border-radius: calc(var(--radius) - 2px);
+      background: rgba(0,0,0,.18);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .cell {
+      width: var(--cell);
+      height: var(--cell);
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      user-select: none;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      line-height: 1;
+      transition: transform .05s ease, background .12s ease, border-color .12s ease;
+    }
+
+    .cell:hover {
+      border-color: rgba(255,255,255,.22);
+      transform: translateY(-1px);
+    }
+
+    .cell.ship { background: rgba(255,255,255,.14); }
+    .cell.preview { outline: 2px solid rgba(255,255,255,.55); outline-offset: 1px; }
+    .cell.hit { background: rgba(255,70,70,.38); border-color: rgba(255,70,70,.55); }
+    .cell.miss { background: rgba(80,160,255,.26); border-color: rgba(80,160,255,.35); color: rgba(255,255,255,.8); }
+
+    @media (max-width: 900px) {
+      .boards { grid-template-columns: 1fr; }
+      header { flex-direction: column; align-items: flex-start; }
+      #status { text-align: left; }
+    }
+  </style>
+<script defer src="bundle.js"></script></head>
+
+<body>
+  <div class="app">
+    <header>
+      <h1>Battleship</h1>
+      <p id="status"></p>
+    </header>
+
+    <div class="boards">
+      <section class="panel">
+        <h2>
+          Player
+          <span class="legend">
+            <span><span class="dot ship"></span>Ship</span>
+            <span><span class="dot hit"></span>Hit</span>
+            <span><span class="dot miss"></span>Miss</span>
+          </span>
+        </h2>
+        <div id="player-board" class="board"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Computer</h2>
+        <div id="computer-board" class="board"></div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>
