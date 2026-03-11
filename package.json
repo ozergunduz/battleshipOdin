@@ -4,7 +4,9 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "build": "webpack"
+    "build": "webpack",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist"
   },
   "repository": {
     "type": "git",
@@ -16,9 +18,10 @@
   "bugs": {
     "url": "https://github.com/ozergunduz/battleshipOdin/issues"
   },
-  "homepage": "https://github.com/ozergunduz/battleshipOdin#readme",
+  "homepage": "https://ozergunduz.github.io/battleshipOdin",
   "description": "",
   "devDependencies": {
+    "gh-pages": "^6.3.0",
     "html-webpack-plugin": "^5.6.6",
     "webpack": "^5.105.2",
     "webpack-cli": "^6.0.1"

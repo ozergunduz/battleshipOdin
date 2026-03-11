@@ -8,6 +8,7 @@ export default {
   output: {
     filename: "bundle.js",
     path: path.resolve("./dist"),
+    publicPath: "/battleshipOdin/",
     clean: true,
   },
   plugins: [
