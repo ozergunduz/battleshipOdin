@@ -1,0 +1,26 @@
+{
+  "name": "battleshipodin",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "build": "webpack"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ozergunduz/battleshipOdin.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ozergunduz/battleshipOdin/issues"
+  },
+  "homepage": "https://github.com/ozergunduz/battleshipOdin#readme",
+  "description": "",
+  "devDependencies": {
+    "html-webpack-plugin": "^5.6.6",
+    "webpack": "^5.105.2",
+    "webpack-cli": "^6.0.1"
+  }
+}
